@@ -3,28 +3,311 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DuoPact — Partner Habit Pacts &amp; Support</title>
+  <title>DuoPact — Make a habit pact for two</title>
+  <meta name="description" content="Snap daily Polaroid proof for your shared habit pact and Home Screen widget. Loser pays the playful stake. One subscription covers both partners." />
+  <meta property="og:title" content="DuoPact — Make a pact for two. Now don't miss it." />
+  <meta property="og:description" content="Two-person habit accountability with Polaroid check-ins, playful stakes, Pinky Promises, and iOS Home Screen widgets." />
+  <meta property="og:image" content="https://m1stlet0e.github.io/duopact-site/assets/icon.png" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", sans-serif; background: #F5F6F2; color: #21404F; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #4A86A8; font-size: 36px; margin-bottom: 6px; }
-    h2 { color: #2E5F7E; margin-top: 28px; }
-    .card { background: #fff; padding: 28px; border-radius: 24px; box-shadow: 0 6px 20px rgba(46,95,126,0.08); margin-bottom: 20px; }
-    .pill { display: inline-block; background: #DDEBF2; color: #2E5F7E; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; }
-    a { color: #4A86A8; font-weight: 600; }
+    :root {
+      --canvas: #F5F6F2;
+      --dot: #D9DFDD;
+      --surface: #FFFFFF;
+      --lagoon: #4A86A8;
+      --lagoon-deep: #2E5F7E;
+      --lagoon-soft: #DDEBF2;
+      --highlighter: #C9E0EC;
+      --brick: #C5584F;
+      --brick-soft: #F6DFDB;
+      --mint: #5FAE9B;
+      --mint-soft: #D8EEE7;
+      --butter: #E2A93B;
+      --butter-soft: #FAEBC4;
+      --ink: #21404F;
+      --secondary: #6F8794;
+      --hairline: #E4E9E8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "PingFang SC", "Hiragino Sans", sans-serif;
+      color: var(--ink);
+      background-color: var(--canvas);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 20px 72px; }
+
+    /* Nav */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0 28px;
+    }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 1px;
+      font-size: 30px; font-weight: 800; color: var(--lagoon); letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .pin-o {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 999px; background: var(--brick);
+      margin: 0 1px; transform: translateY(1px);
+    }
+    .pin-o::after {
+      content: ""; width: 6px; height: 6px; border-radius: 999px; background: #fff;
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      border: none; cursor: pointer; font-family: inherit;
+      background: var(--surface); color: var(--lagoon-deep);
+      font-size: 13.5px; font-weight: 700; padding: 9px 14px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(46,95,126,0.10);
+    }
+    .nav-cta {
+      text-decoration: none; background: var(--lagoon); color: #fff;
+      font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(46,95,126,0.18);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 16px 0 36px;
+    }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--mint-soft); color: var(--mint);
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em;
+      padding: 6px 14px; border-radius: 999px; text-transform: uppercase;
+    }
+    .pill-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--brick); }
+    h1 {
+      font-size: clamp(34px, 6vw, 54px); line-height: 1.12; margin: 18px 0 8px;
+      color: var(--lagoon); font-weight: 800; letter-spacing: -0.02em;
+    }
+    .hl {
+      color: var(--lagoon-deep);
+      background: linear-gradient(transparent 56%, var(--highlighter) 56%, var(--highlighter) 92%, transparent 92%);
+      padding: 0 6px;
+    }
+    .hero-sub {
+      max-width: 580px; margin: 14px auto 28px;
+      font-size: 17px; line-height: 1.5; color: var(--secondary); font-weight: 500;
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center;
+    }
+    .primary-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--lagoon); color: #fff; text-decoration: none;
+      font-size: 17px; font-weight: 700; padding: 17px 28px; border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(46,95,126,0.22);
+      transition: transform 0.15s ease;
+    }
+    .primary-cta:hover { transform: translateY(-1px); }
+    .meta-note { font-size: 13px; color: var(--secondary); margin-top: 12px; }
+
+    /* Showcase Strip */
+    .showcase {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+      margin: 26px 0 52px; align-items: start;
+    }
+    .phone-polaroid {
+      background: var(--surface); border-radius: 22px; padding: 10px 10px 14px;
+      box-shadow: 0 10px 28px rgba(46,95,126,0.12);
+      transition: transform 0.2s ease;
+    }
+    .phone-polaroid:nth-child(odd) { transform: rotate(-1.8deg); }
+    .phone-polaroid:nth-child(even) { transform: rotate(1.6deg) translateY(10px); }
+    .phone-polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+    .phone-polaroid img {
+      width: 100%; display: block; border-radius: 14px;
+    }
+    .hand-cap {
+      margin: 10px 4px 0; text-align: center;
+      font-family: "Noteworthy", "Bradley Hand", "PingFang SC", cursive, sans-serif;
+      font-size: 14.5px; font-weight: 700; color: var(--secondary);
+    }
+
+    /* Section Cards */
+    .section-title {
+      font-size: 28px; font-weight: 800; color: var(--lagoon-deep);
+      margin: 44px 0 18px; text-align: center;
+    }
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .card {
+      background: var(--surface); border-radius: 24px; padding: 22px;
+      box-shadow: 0 6px 22px rgba(46,95,126,0.09);
+    }
+    .step-chip {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .chip-lagoon { background: var(--lagoon-soft); color: var(--lagoon-deep); }
+    .chip-brick { background: var(--brick-soft); color: var(--brick); }
+    .chip-mint { background: var(--mint-soft); color: var(--mint); }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: var(--ink); }
+    .card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--secondary); }
+
+    /* Pricing Banner */
+    .pricing-card {
+      margin-top: 32px; background: var(--surface); border-radius: 28px; padding: 28px;
+      box-shadow: 0 8px 26px rgba(46,95,126,0.10);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .pricing-left { max-width: 540px; }
+    .pricing-left h3 { margin: 8px 0 6px; font-size: 24px; color: var(--lagoon-deep); }
+    .pricing-left p { margin: 0; font-size: 15px; color: var(--secondary); line-height: 1.5; }
+    .price-tag {
+      background: var(--canvas); border-radius: 20px; padding: 18px 22px; text-align: right; min-width: 220px;
+    }
+    .price-big { font-size: 32px; font-weight: 800; color: var(--lagoon-deep); }
+    .price-sub { font-size: 13px; color: var(--secondary); margin-top: 4px; }
+
+    /* Support & Footer */
+    .faq { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    footer {
+      margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--hairline);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13.5px; color: var(--secondary);
+    }
+    footer a { color: var(--lagoon-deep); text-decoration: none; font-weight: 600; margin-left: 14px; }
+
+    @media (max-width: 820px) {
+      .showcase { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .grid-3, .faq { grid-template-columns: 1fr; }
+      .price-tag { text-align: left; width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="pill">iOS App &amp; Widget</span>
-    <h1>duopact</h1>
-    <p><strong>Make a pact for two. Now don't miss it.</strong></p>
-    <p>DuoPact turns weekly habits into playful two-person accountability pacts. Agree on a weekly goal and a fun, non-monetary stake with your partner or best friend, snap daily check-in photos straight to each other's Home Screen widget, and settle weekly results together.</p>
-    <h2>Support &amp; FAQ</h2>
-    <p><strong>How does pairing work?</strong> Open <em>Partner</em> in DuoPact to copy or share your invite code (e.g. <code>DP-4829</code>) or deep link. Your partner enters the code or taps the link to pair.</p>
-    <p><strong>How do I manage or cancel DuoPact Pro?</strong> Subscriptions are managed directly through Apple in <em>iOS Settings → Apple Account → Subscriptions</em>. One DuoPact Pro subscription covers both paired partners.</p>
-    <p><strong>Contact Support:</strong> <a href="mailto:1246976276@qq.com">1246976276@qq.com</a></p>
-    <h2>Legal</h2>
-    <p><a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Use</a></p>
+  <div class="wrap">
+    <header>
+      <a class="wordmark" href="./">du<span class="pin-o"></span>pact</a>
+      <div class="nav-right">
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6843384771" data-en="Get iOS App" data-zh="下载 iOS 版">Get iOS App</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill-badge"><span class="pill-dot"></span><span data-en="Two-person habit pacts · iOS &amp; Widgets" data-zh="双人习惯赌约 · iOS 与桌面小组件">Two-person habit pacts · iOS &amp; Widgets</span></div>
+      <h1>
+        <span data-en="Make a pact for two." data-zh="两个人定个小赌约">Make a pact for two.</span><br />
+        <span class="hl" data-en="Now don't miss it." data-zh="拍照打卡，谁也别赖皮">Now don't miss it.</span>
+      </h1>
+      <p class="hero-sub" data-en="No calories, no complex charts. Pick one weekly habit with your partner or best friend, snap Polaroid proof onto your widget, and let the loser pay a playful stake." data-zh="不记卡路里，不做复杂表格。和情侣或闺蜜搭子约好每周次数，拍照生成拍立得同步小组件，周末结算，输的人兑现趣味赌注。">
+        No calories, no complex charts. Pick one weekly habit with your partner or best friend, snap Polaroid proof onto your widget, and let the loser pay a playful stake.
+      </p>
+      <div class="cta-row">
+        <a class="primary-cta" href="https://apps.apple.com/app/id6843384771">
+          <span data-en="Download DuoPact on App Store" data-zh="前往 App Store 下载 DuoPact">Download DuoPact on App Store</span>
+        </a>
+      </div>
+      <div class="meta-note" data-en="Free to start · 8 languages · No account login required · 1 Pro plan covers both partners" data-zh="免费起步 · 支持 8 国语言 · 免注册登录 · 一份 Pro 订阅两人共用">
+        Free to start · 8 languages · No account login required · 1 Pro plan covers both partners
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="DuoPact iPhone screenshots">
+      <div class="phone-polaroid">
+        <img src="./assets/shot1_cover.jpg" alt="DuoPact onboarding cover" loading="eager" />
+        <div class="hand-cap" data-en="sign your weekly pact" data-zh="签字立下每周赌约">sign your weekly pact</div>
+      </div>
+      <div class="phone-polaroid">
+        <img src="./assets/shot2_today.jpg" alt="Today pact scoreboard and Polaroid proof" loading="lazy" />
+        <div class="hand-cap" data-en="snap daily proof" data-zh="每天实拍打卡">snap daily proof</div>
+      </div>
+      <div class="phone-polaroid">
+        <img src="./assets/shot3_stakes.jpg" alt="12-week dotted passport and stakes ledger" loading="lazy" />
+        <div class="hand-cap" data-en="settle the stake" data-zh="周末结算赌注">settle the stake</div>
+      </div>
+      <div class="phone-polaroid">
+        <img src="./assets/shot4_album.jpg" alt="Shared Polaroid journal album" loading="lazy" />
+        <div class="hand-cap" data-en="keep every memory" data-zh="珍藏拍立得回忆墙">keep every memory</div>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-en="How DuoPact keeps you both showing up" data-zh="三步让两个人再也懒不掉">How DuoPact keeps you both showing up</h2>
+    <section class="grid-3">
+      <div class="card">
+        <span class="step-chip chip-lagoon" data-en="STEP 01" data-zh="第 1 步">STEP 01</span>
+        <h3 data-en="Pick a habit &amp; playful stake" data-zh="选习惯与趣味赌注">Pick a habit &amp; playful stake</h3>
+        <p data-en="Workouts, 7:30 am wake-ups, 20 pages a day, or home cooking — paired with fun non-monetary stakes like a 20-min massage or Sunday coffee." data-zh="运动、7:30 早起、每日阅读 20 页或自己做饭——配上一份不花钱的趣味赌注：按肩 20 分钟、周末咖啡或三天洗碗。">
+          Workouts, 7:30 am wake-ups, 20 pages a day, or home cooking — paired with fun non-monetary stakes like a 20-min massage or Sunday coffee.
+        </p>
+      </div>
+      <div class="card">
+        <span class="step-chip chip-brick" data-en="STEP 02" data-zh="第 2 步">STEP 02</span>
+        <h3 data-en="Polaroid proof or Pinky Promise" data-zh="实拍凭证或拉钩补卡">Polaroid proof or Pinky Promise</h3>
+        <p data-en="Snap a live check-in photo into your tilted Polaroid frame and Home Screen widget — or send a Pinky Promise if you forgot your phone." data-zh="每次完成拍一张实时照片定格成拍立得并刷新桌面小组件；忘带手机时发一次拉钩补卡，由对方决定算不算。">
+          Snap a live check-in photo into your tilted Polaroid frame and Home Screen widget — or send a Pinky Promise if you forgot your phone.
+        </p>
+      </div>
+      <div class="card">
+        <span class="step-chip chip-mint" data-en="STEP 03" data-zh="第 3 步">STEP 03</span>
+        <h3 data-en="Settle every Sunday" data-zh="每周日结算胜负">Settle every Sunday</h3>
+        <p data-en="Track your 12-week dotted streak passport, settle who owes the stake in one tap, and share your Polaroid proof cards anywhere." data-zh="点亮 12 周点阵护照，一键结算本周谁欠谁赌注，还能导出带水印的拍立得卡片直接分享到社媒。">
+          Track your 12-week dotted streak passport, settle who owes the stake in one tap, and share your Polaroid proof cards anywhere.
+        </p>
+      </div>
+    </section>
+
+    <section class="pricing-card">
+      <div class="pricing-left">
+        <span class="step-chip chip-mint" data-en="ONE PLAN COVERS BOTH" data-zh="一份订阅 · 双方共用">ONE PLAN COVERS BOTH</span>
+        <h3 data-en="Start free. Unlock unlimited pacts together." data-zh="免费起步，一份 Pro 解锁两人全部功能">Start free. Unlock unlimited pacts together.</h3>
+        <p data-en="Your first weekly pact is free. Upgrade to DuoPact Pro for unlimited concurrent pacts, custom stakes, and full scrapbook history — with an optional Day-5 free trial reminder built right in." data-zh="第 1 个每周赌约可免费体验。升级 DuoPact Pro 解锁无限并发赌约、自定义赌注与完整相册，并内置试用第 5 天到期本地提醒，随时可在苹果设置中取消。">
+          Your first weekly pact is free. Upgrade to DuoPact Pro for unlimited concurrent pacts, custom stakes, and full scrapbook history — with an optional Day-5 free trial reminder built right in.
+        </p>
+      </div>
+      <div class="price-tag">
+        <div class="price-big">$39.99<span style="font-size:15px;font-weight:600;">/yr</span></div>
+        <div class="price-sub" data-en="7-day free trial · or $6.99/mo · covers 2 people" data-zh="含 7 天免费试用 · 或 $6.99/月 · 覆盖两人">7-day free trial · or $6.99/mo · covers 2 people</div>
+      </div>
+    </section>
+
+    <h2 class="section-title" id="support" data-en="Support &amp; FAQ" data-zh="常见问题与支持">Support &amp; FAQ</h2>
+    <section class="faq">
+      <div class="card">
+        <h3 data-en="How do we pair together?" data-zh="两个人怎么配对？">How do we pair together?</h3>
+        <p data-en="Open Partner inside DuoPact to copy or share your invite code (e.g. DP-4829) or deep link. Your partner enters the code or taps the link to join." data-zh="打开 App 里的「搭子」页复制或分享配对码/邀请链接，对方输入配对码或点击链接即可加入同一赌约。">
+          Open Partner inside DuoPact to copy or share your invite code (e.g. DP-4829) or deep link. Your partner enters the code or taps the link to join.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-en="How do I manage or cancel my subscription?" data-zh="怎么管理或取消订阅？">How do I manage or cancel my subscription?</h3>
+        <p data-en="Subscriptions are managed directly by Apple in iOS Settings → Apple Account → Subscriptions, or via Partner → Manage inside DuoPact. Need help? Email 1246976276@qq.com." data-zh="所有订阅均由苹果官方管理，可随时在 iOS 设置 → Apple 账号 → 订阅 中取消，或发邮件至 1246976276@qq.com 联系支持。">
+          Subscriptions are managed directly by Apple in iOS Settings → Apple Account → Subscriptions, or via Partner → Manage inside DuoPact. Need help? Email 1246976276@qq.com.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Bo Wang · DuoPact</div>
+      <div>
+        <a href="mailto:1246976276@qq.com" data-en="Support Email" data-zh="联系支持">Support Email</a>
+        <a href="./privacy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+        <a href="./terms.html" data-en="Terms of Use" data-zh="使用条款">Terms of Use</a>
+      </div>
+    </footer>
   </div>
+
+  <script>
+    const btn = document.getElementById("langToggle");
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    function applyLang() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      btn.textContent = lang === "zh" ? "English" : "中文";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+    }
+    btn.addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyLang(); });
+    applyLang();
+  </script>
 </body>
 </html>
